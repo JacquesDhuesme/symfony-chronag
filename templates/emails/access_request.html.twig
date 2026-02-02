@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvelle demande d'accès</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #E67E22;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        .content {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+        }
+        .field {
+            margin-bottom: 15px;
+        }
+        .field-label {
+            font-weight: bold;
+            color: #666;
+        }
+        .field-value {
+            margin-top: 5px;
+            padding: 10px;
+            background-color: white;
+            border: 1px solid #eee;
+            border-radius: 3px;
+        }
+        .action-info {
+            background-color: #FFF3CD;
+            border: 1px solid #FFEEBA;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Nouvelle demande d'accès</h1>
+    </div>
+    <div class="content">
+        <p>Un utilisateur a demandé l'accès à un workspace :</p>
+
+        <div class="field">
+            <div class="field-label">Utilisateur</div>
+            <div class="field-value">{{ accessRequest.user.name }} ({{ accessRequest.user.email }})</div>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Workspace demandé</div>
+            <div class="field-value">{{ accessRequest.workspace.name }}</div>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Date de la demande</div>
+            <div class="field-value">{{ accessRequest.createdAt|date('d/m/Y à H:i') }}</div>
+        </div>
+
+        <div class="action-info">
+            <strong>Action requise :</strong> Veuillez vous connecter à l'interface d'administration pour approuver ou refuser cette demande.
+        </div>
+    </div>
+    <div class="footer">
+        <p>Ce message a été envoyé automatiquement par Chronag.</p>
+    </div>
+</body>
+</html>
